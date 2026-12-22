@@ -1,0 +1,10 @@
+
+# Fichiers sensibles
+.env
+
+# Dépendances PHP
+/vendor/
+
+# Fichiers temporaires
+*.log
+*.tmp
