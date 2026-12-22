@@ -1,0 +1,35 @@
+
+name: CI - Gestion des depenses
+
+# Déclenchement automatique
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  tests:
+    name: Tester l'application PHP
+    runs-on: ubuntu-latest
+
+    steps:
+      # Récupérer le code source
+      - name: Recuperer le projet
+        uses: actions/checkout@v4
+
+      # Installer PHP
+      - name: Installer PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+
+      # Vérifier la syntaxe PHP
+      - name: Verifier la syntaxe
+        run: php -l index.php
+
+      # Exécuter les tests
+      - name: Executer les tests
+        run: php tests/test.php
