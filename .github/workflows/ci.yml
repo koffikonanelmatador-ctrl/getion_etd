@@ -33,3 +33,8 @@ jobs:
       # Exécuter les tests
       - name: Executer les tests
         run: php tests/test.php
+
+      #creation de notre image docker
+      - name: cration de l'image
+        run: docker build -t gestion_etd .
+
