@@ -35,6 +35,23 @@ jobs:
         run: php tests/test.php
 
       #creation de notre image docker
-      - name: cration de l'image
-        run: docker build -t gestion_etd .
+      # - name: cration de l'image
+      #  run: docker build -t gestion_etd .
 
+
+      # Connexion à Docker Hub
+      - name: Connexion a Docker Hub
+        if: github.event_name == 'push'
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      # Construire et publier l'image
+      - name: Construire et publier l'image Docker
+        if: github.event_name == 'push'
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/gestion_etd:latest
