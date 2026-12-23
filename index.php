@@ -2,13 +2,13 @@
 <?php
 session_start();
 
-if (!isset($_SESSION["depenses"])) {
-    $_SESSION["depenses"] = [
-        ["categorie" => "Transport", "montant" => 4000],
-        ["categorie" => "Nourriture", "montant" => 2000],
-        ["categorie" => "Internet", "montant" => 1000]
-    ];
-}
+// if (!isset($_SESSION["depenses"])) {
+//     $_SESSION["depenses"] = [
+//         ["categorie" => "Transport", "montant" => 0],
+//         ["categorie" => "Nourriture", "montant" => 0],
+//         ["categorie" => "Internet", "montant" => 0]
+//     ];
+// }
 
 // Ajouter une dépense
 if (isset($_POST["ajouter"])) {
