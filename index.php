@@ -4,8 +4,8 @@ session_start();
 
 if (!isset($_SESSION["depenses"])) {
     $_SESSION["depenses"] = [
-        ["categorie" => "Transport", "montant" => 500],
-        ["categorie" => "Nourriture", "montant" => 1500],
+        ["categorie" => "Transport", "montant" => 4000],
+        ["categorie" => "Nourriture", "montant" => 2000],
         ["categorie" => "Internet", "montant" => 1000]
     ];
 }
